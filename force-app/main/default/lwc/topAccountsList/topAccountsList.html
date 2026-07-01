@@ -1,0 +1,41 @@
+<template>
+    <lightning-card title="Top 10 Accounts by Annual Revenue" icon-name="standard:account">
+        <lightning-button-icon
+            slot="actions"
+            icon-name="utility:refresh"
+            alternative-text="Refresh account list"
+            title="Refresh"
+            onclick={handleRefresh}>
+        </lightning-button-icon>
+
+        <div class="slds-var-p-horizontal_small">
+            <template lwc:if={hasAccounts}>
+                <lightning-datatable
+                    key-field="Id"
+                    data={accounts}
+                    columns={columns}
+                    hide-checkbox-column
+                    aria-label="Top 10 accounts by annual revenue in ascending order">
+                </lightning-datatable>
+            </template>
+
+            <template lwc:if={showEmptyState}>
+                <div class="slds-illustration slds-illustration_small slds-var-p-around_medium slds-text-align_center">
+                    <p class="slds-text-body_regular">No accounts with Annual Revenue found.</p>
+                </div>
+            </template>
+
+            <template lwc:if={error}>
+                <div class="slds-text-color_error slds-var-p-around_medium" role="alert">
+                    <lightning-icon
+                        icon-name="utility:error"
+                        variant="error"
+                        size="x-small"
+                        class="slds-var-m-right_x-small">
+                    </lightning-icon>
+                    {error}
+                </div>
+            </template>
+        </div>
+    </lightning-card>
+</template>
